@@ -1,6 +1,5 @@
 // Predmety, ktoré padajú. `bin` musí zodpovedať id v bins.js.
-// POZOR: pravidlá triedenia sa líšia podľa obce. Tieto sú všeobecné slovenské –
-// pred prezentáciou ich over podľa pravidiel mesta Poprad (úloha pre Krištofa).
+// Pravidlá = najčastejší systém na Slovensku. Pred prezentáciou over podľa mesta Poprad.
 
 export const ITEMS = [
   // ♻️ Zálohované obaly – vracajú sa do obchodu
@@ -20,18 +19,18 @@ export const ITEMS = [
     bin: 'deposit',
     name: { sk: 'Plechovka od limonády so zálohou', en: 'Soda can with deposit logo' },
     tip: {
-      sk: 'Plechovky so symbolom zálohy vráť do automatu v obchode, nehádž ich do kovov.',
-      en: 'Cans with the deposit logo go back to the shop, not into the metal bin.',
+      sk: 'Plechovky so symbolom zálohy vráť do automatu v obchode, nehádž ich do žltého koša.',
+      en: 'Cans with the deposit logo go back to the shop, not into the yellow bin.',
     },
   },
 
-  // 🟡 Plasty
+  // 🟡 Plasty, kovy a tetrapaky
   {
     id: 'shampoo',
     emoji: '🧴',
     bin: 'plastic',
     name: { sk: 'Prázdna fľaša od šampónu', en: 'Empty shampoo bottle' },
-    tip: { sk: 'Plastové obaly od kozmetiky patria do plastov.', en: 'Plastic cosmetics packaging goes into plastic.' },
+    tip: { sk: 'Plastové obaly od kozmetiky patria do žltého koša.', en: 'Plastic cosmetics packaging goes into the yellow bin.' },
   },
   {
     id: 'yogurt',
@@ -45,7 +44,41 @@ export const ITEMS = [
     emoji: '🛍️',
     bin: 'plastic',
     name: { sk: 'Igelitová taška', en: 'Plastic bag' },
-    tip: { sk: 'Fólie a igelitky patria do plastov.', en: 'Plastic bags and foils go into plastic.' },
+    tip: { sk: 'Fólie a igelitky patria do žltého koša.', en: 'Plastic bags and foils go into the yellow bin.' },
+  },
+  {
+    id: 'juice-carton',
+    emoji: '🧃',
+    bin: 'plastic',
+    name: { sk: 'Krabica od džúsu (tetrapak)', en: 'Juice carton' },
+    tip: {
+      sk: 'Tetrapak nikdy nepatrí do papiera – má vrstvy plastu a hliníka. Vo väčšine obcí ide do žltej.',
+      en: 'Cartons never go into paper – they contain plastic and aluminium. Most towns collect them in yellow.',
+    },
+  },
+  {
+    id: 'food-can',
+    emoji: '🥫',
+    bin: 'plastic',
+    name: { sk: 'Konzerva od fazule', en: 'Bean can' },
+    tip: {
+      sk: 'Vo väčšine obcí sa kovové obaly zbierajú spolu s plastmi do žltej nádoby.',
+      en: 'In most Slovak towns, metal packaging is collected with plastic in the yellow bin.',
+    },
+  },
+  {
+    id: 'jar-lid',
+    emoji: '🔩',
+    bin: 'plastic',
+    name: { sk: 'Kovové viečko od zaváraniny', en: 'Metal jar lid' },
+    tip: { sk: 'Viečko oddeľ od pohára: viečko do žltej, pohár do skla.', en: 'Separate the lid: lid into yellow, jar into glass.' },
+  },
+  {
+    id: 'foil',
+    emoji: '🍫',
+    bin: 'plastic',
+    name: { sk: 'Čistý alobal od čokolády', en: 'Clean chocolate foil' },
+    tip: { sk: 'Čistý alobal je kov, patrí do žltého koša.', en: 'Clean foil is metal, it goes into the yellow bin.' },
   },
 
   // 🔵 Papier
@@ -81,10 +114,10 @@ export const ITEMS = [
   // 🟢 Sklo
   {
     id: 'jam-jar',
-    emoji: '🫙',
+    emoji: '🍓',
     bin: 'glass',
-    name: { sk: 'Pohár od džemu', en: 'Jam jar' },
-    tip: { sk: 'Sklenené poháre patria do skla. Viečko daj do kovov.', en: 'Glass jars go into glass. Put the lid into metal.' },
+    name: { sk: 'Pohár od jahodového džemu', en: 'Strawberry jam jar' },
+    tip: { sk: 'Sklenené poháre patria do skla. Viečko daj do žltej.', en: 'Glass jars go into glass. The lid goes into yellow.' },
   },
   {
     id: 'honey-jar',
@@ -92,22 +125,6 @@ export const ITEMS = [
     bin: 'glass',
     name: { sk: 'Prázdny pohár od medu', en: 'Empty honey jar' },
     tip: { sk: 'Obalové sklo patrí do zeleného kontajnera.', en: 'Glass packaging goes into the green container.' },
-  },
-
-  // 🔴 Kovy
-  {
-    id: 'food-can',
-    emoji: '🥫',
-    bin: 'metal',
-    name: { sk: 'Konzerva od fazule', en: 'Bean can' },
-    tip: { sk: 'Konzervy bez zálohy patria do kovov.', en: 'Food cans without a deposit go into metal.' },
-  },
-  {
-    id: 'jar-lid',
-    emoji: '🔩',
-    bin: 'metal',
-    name: { sk: 'Kovové viečko od zaváraniny', en: 'Metal jar lid' },
-    tip: { sk: 'Viečka od pohárov patria do kovov.', en: 'Jar lids go into metal.' },
   },
 
   // 🟤 Bioodpad
@@ -156,10 +173,7 @@ export const ITEMS = [
     emoji: '🧾',
     bin: 'mixed',
     name: { sk: 'Pokladničný bloček', en: 'Shop receipt' },
-    tip: {
-      sk: 'Bločky sú z termopapiera, ten do papiera nepatrí.',
-      en: 'Receipts are thermal paper, which can’t be recycled with paper.',
-    },
+    tip: { sk: 'Bločky sú z termopapiera, ten do papiera nepatrí.', en: 'Receipts are thermal paper, which can’t be recycled with paper.' },
   },
   {
     id: 'tissue',
@@ -179,10 +193,10 @@ export const ITEMS = [
     },
   },
   {
-    id: 'mug',
-    emoji: '🍵',
+    id: 'teapot',
+    emoji: '🫖',
     bin: 'mixed',
-    name: { sk: 'Rozbitý porcelánový hrnček', en: 'Broken porcelain mug' },
+    name: { sk: 'Rozbitá porcelánová kanvica', en: 'Broken porcelain teapot' },
     tip: {
       sk: 'Porcelán a keramika nie sú sklo. Pokazia celú várku recyklovaného skla.',
       en: 'Porcelain isn’t glass. It can ruin a whole batch of recycled glass.',
