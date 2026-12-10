@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Emoji, Logo } from '../components/ui'
 import { fetchTopScores, isSharedLeaderboard } from '../lib/scoresApi'
 
@@ -13,6 +13,25 @@ export function LiveBoardScreen({ t, lang, onToggleLang }) {
   const since = showAllTime ? null : roundStart
   const [entries, setEntries] = useState([])
   const [hasError, setHasError] = useState(false)
+  const [hiddenIds, setHiddenIds] = useState(() => new Set()) // skryté len na tomto projektore
+  const [leaderBanner, setLeaderBanner] = useState(null)
+  const leaderIdRef = useRef(null)
+
+  const visibleEntries = entries.filter((entry) => !hiddenIds.has(entry.id)).slice(0, 10)
+  const leader = visibleEntries[0]
+
+  // „Nový líder!“ – len keď sa prvé miesto zmení počas kola (nie pri prvom načítaní)
+  useEffect(() => {
+    const previousId = leaderIdRef.current
+    leaderIdRef.current = leader?.id ?? null
+    if (!leader || previousId === null || previousId === leader.id) return undefined
+    setLeaderBanner({ key: leader.id, name: leader.name, score: leader.score })
+    return undefined
+  }, [leader])
+
+  function hideEntry(id) {
+    setHiddenIds((current) => new Set(current).add(id))
+  }
 
   useEffect(() => {
     if (!isSharedLeaderboard) return undefined
@@ -20,7 +39,7 @@ export function LiveBoardScreen({ t, lang, onToggleLang }) {
 
     async function load() {
       try {
-        const rows = await fetchTopScores({ limit: 10, since })
+        const rows = await fetchTopScores({ limit: 30, since })
         if (!cancelled) {
           setEntries(rows)
           setHasError(false)
@@ -41,6 +60,17 @@ export function LiveBoardScreen({ t, lang, onToggleLang }) {
 
   return (
     <div className="fixed inset-0 overflow-auto bg-linear-to-br from-emerald-950 via-emerald-900 to-teal-900 text-white">
+      {leaderBanner && (
+        <div key={leaderBanner.key} className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center p-6" role="status">
+          <div onAnimationEnd={() => setLeaderBanner(null)} className="animate-leader rounded-[2rem] bg-amber-300 px-10 py-8 text-center text-amber-950 shadow-2xl shadow-black/40">
+            <p className="text-2xl font-bold">
+              <Emoji>👑</Emoji> {t.liveNewLeader}
+            </p>
+            <p className="mt-2 text-6xl font-black">{leaderBanner.name}</p>
+            <p className="mt-1 text-3xl font-black tabular-nums">{leaderBanner.score}</p>
+          </div>
+        </div>
+      )}
       <div className="mx-auto grid min-h-full max-w-7xl items-center gap-10 p-6 sm:p-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         {/* Ľavá strana: QR kód a výzva */}
         <section className="flex flex-col items-center gap-6 text-center lg:items-start lg:text-left">
@@ -69,7 +99,12 @@ export function LiveBoardScreen({ t, lang, onToggleLang }) {
               </TabButton>
             </div>
             <p className="text-sm text-emerald-100 tabular-nums">
-              {entries.length} {t.livePlayers}
+              {visibleEntries.length} {t.livePlayers}
+              {hiddenIds.size > 0 && (
+                <button type="button" className="ml-3 underline underline-offset-2 hover:text-white" onClick={() => setHiddenIds(new Set())}>
+                  {t.liveShowHidden} ({hiddenIds.size})
+                </button>
+              )}
             </p>
           </div>
 
@@ -77,12 +112,12 @@ export function LiveBoardScreen({ t, lang, onToggleLang }) {
           {isSharedLeaderboard && hasError && (
             <p className="mb-3 rounded-xl bg-red-500/20 px-4 py-2 text-sm text-red-100">{t.leaderboardError}</p>
           )}
-          {isSharedLeaderboard && entries.length === 0 && !hasError && (
+          {isSharedLeaderboard && visibleEntries.length === 0 && !hasError && (
             <p className="animate-hint py-16 text-center text-2xl text-emerald-100">{t.liveWaiting}</p>
           )}
 
           <ol className="space-y-2.5" aria-live="polite">
-            {entries.map((entry, index) => (
+            {visibleEntries.map((entry, index) => (
               <li
                 key={entry.id}
                 className={`flex animate-fade-in items-center gap-4 rounded-2xl px-5 py-3.5 ${
@@ -97,6 +132,15 @@ export function LiveBoardScreen({ t, lang, onToggleLang }) {
                   <span className="hidden text-base opacity-75 tabular-nums sm:inline">{entry.accuracy}%</span>
                 )}
                 <span className="text-3xl font-black tabular-nums">{entry.score}</span>
+                <button
+                  type="button"
+                  onClick={() => hideEntry(entry.id)}
+                  aria-label={`${t.liveHide}: ${entry.name}`}
+                  title={t.liveHide}
+                  className="rounded-lg px-2 py-1 text-sm opacity-40 transition hover:bg-black/20 hover:opacity-100 focus-visible:opacity-100"
+                >
+                  ✕
+                </button>
               </li>
             ))}
           </ol>

@@ -202,4 +202,189 @@ export const ITEMS = [
       en: 'Porcelain isn’t glass. It can ruin a whole batch of recycled glass.',
     },
   },
+
+  // ===== Rozšírenie: viac predmetov, aby sa odpovede nedali zapamätať =====
+
+  // ♻️ Zálohované
+  {
+    id: 'energy-can',
+    emoji: '⚡',
+    bin: 'deposit',
+    name: { sk: 'Plechovka od energetického nápoja so zálohou', en: 'Energy drink can with deposit logo' },
+    tip: { sk: 'Symbol zálohy = vrátiť do obchodu, aj keď je to plechovka.', en: 'Deposit logo = back to the shop, even for a can.' },
+  },
+  {
+    id: 'ice-tea',
+    emoji: '🧊',
+    bin: 'deposit',
+    name: { sk: 'PET fľaša od ľadového čaju so zálohou', en: 'Iced tea bottle with deposit logo' },
+    tip: { sk: 'Nápojové PET fľaše so symbolom zálohy vráť do automatu.', en: 'Drink bottles with the deposit logo go into the return machine.' },
+  },
+
+  // 🟡 Plasty, kovy, tetrapaky
+  {
+    id: 'detergent',
+    emoji: '🧽',
+    bin: 'plastic',
+    name: { sk: 'Prázdna fľaša od saponátu', en: 'Empty washing-up liquid bottle' },
+    tip: { sk: 'Plastové obaly od drogérie patria do žltého koša.', en: 'Plastic cleaning bottles go into the yellow bin.' },
+  },
+  {
+    id: 'milk-carton',
+    emoji: '🥛',
+    bin: 'plastic',
+    name: { sk: 'Krabica od mlieka (tetrapak)', en: 'Milk carton' },
+    tip: { sk: 'Tetrapak nie je papier! V Poprade patrí do žltej nádoby.', en: 'A carton is not paper! In Poprad it goes into the yellow bin.' },
+  },
+  {
+    id: 'bubble-wrap',
+    emoji: '🫧',
+    bin: 'plastic',
+    name: { sk: 'Bublinková fólia', en: 'Bubble wrap' },
+    tip: { sk: 'Fólie patria do plastov, ideálne čisté a stlačené.', en: 'Foils go into plastic, ideally clean and squashed.' },
+  },
+  {
+    id: 'oil-bottle',
+    emoji: '🫒',
+    bin: 'plastic',
+    name: { sk: 'Prázdna PET fľaša od oleja', en: 'Empty plastic oil bottle' },
+    tip: { sk: 'PET fľaše bez zálohy (olej, ocot, sirup) idú do žltej.', en: 'PET bottles without deposit (oil, vinegar, syrup) go into yellow.' },
+  },
+  {
+    id: 'tuna-can',
+    emoji: '🐟',
+    bin: 'plastic',
+    name: { sk: 'Konzerva od tuniaka', en: 'Tuna can' },
+    tip: { sk: 'Kovové obaly od jedla patria do žltej, stačí ich vyprázdniť.', en: 'Metal food tins go into yellow, just empty them.' },
+  },
+
+  // 🔵 Papier
+  {
+    id: 'magazine',
+    emoji: '📖',
+    bin: 'paper',
+    name: { sk: 'Starý časopis', en: 'Old magazine' },
+    tip: { sk: 'Časopisy patria do papiera, aj lesklé.', en: 'Magazines go into paper, glossy ones too.' },
+  },
+  {
+    id: 'toilet-roll',
+    emoji: '🧻',
+    bin: 'paper',
+    name: { sk: 'Kartónová rolka od toaletného papiera', en: 'Cardboard toilet roll tube' },
+    tip: { sk: 'Kartónová rolka je čistý papier – patrí do modrého koša.', en: 'The cardboard tube is clean paper – blue bin.' },
+  },
+  {
+    id: 'envelope',
+    emoji: '✉️',
+    bin: 'paper',
+    name: { sk: 'Papierová obálka', en: 'Paper envelope' },
+    tip: { sk: 'Obálky patria do papiera.', en: 'Envelopes go into paper.' },
+  },
+  {
+    id: 'cereal-box',
+    emoji: '🥣',
+    bin: 'paper',
+    name: { sk: 'Krabica od cereálií', en: 'Cereal box' },
+    tip: { sk: 'Kartónovú krabicu zlož, plastové vrecko z nej daj do žltej.', en: 'Flatten the box; the plastic bag inside goes into yellow.' },
+  },
+
+  // 🟢 Sklo
+  {
+    id: 'pickle-jar',
+    emoji: '🥒',
+    bin: 'glass',
+    name: { sk: 'Pohár od uhoriek', en: 'Pickle jar' },
+    tip: { sk: 'Poháre od zaváranín patria do skla, viečko do žltej.', en: 'Jars go into glass, the lid into yellow.' },
+  },
+  {
+    id: 'wine-bottle',
+    emoji: '🍷',
+    bin: 'glass',
+    name: { sk: 'Sklenená fľaša od vína', en: 'Glass wine bottle' },
+    tip: { sk: 'Sklenené fľaše bez zálohy patria do zeleného kontajnera.', en: 'Glass bottles without a deposit go into the green container.' },
+  },
+  {
+    id: 'syrup-bottle',
+    emoji: '🍶',
+    bin: 'glass',
+    name: { sk: 'Sklenená fľaša od sirupu', en: 'Glass syrup bottle' },
+    tip: { sk: 'Obalové sklo patrí do skla, uzáver daj zvlášť.', en: 'Glass packaging goes into glass, the cap separately.' },
+  },
+
+  // 🟤 Bioodpad
+  {
+    id: 'potato-peel',
+    emoji: '🥔',
+    bin: 'bio',
+    name: { sk: 'Šupky zo zemiakov', en: 'Potato peels' },
+    tip: { sk: 'Šupky zo zeleniny patria do bioodpadu.', en: 'Vegetable peels go into bio waste.' },
+  },
+  {
+    id: 'orange-peel',
+    emoji: '🍊',
+    bin: 'bio',
+    name: { sk: 'Šupka z pomaranča', en: 'Orange peel' },
+    tip: { sk: 'Šupky z ovocia patria do bioodpadu.', en: 'Fruit peels go into bio waste.' },
+  },
+  {
+    id: 'grass',
+    emoji: '🌱',
+    bin: 'bio',
+    name: { sk: 'Pokosená tráva', en: 'Cut grass' },
+    tip: { sk: 'Tráva a lístie zo záhrady patria do bioodpadu.', en: 'Grass and leaves from the garden go into bio waste.' },
+  },
+  {
+    id: 'flowers',
+    emoji: '💐',
+    bin: 'bio',
+    name: { sk: 'Zvädnuté kvety (bez fólie)', en: 'Wilted flowers (no wrapping)' },
+    tip: { sk: 'Kvety do bioodpadu, fóliu a gumičku do žltej.', en: 'Flowers into bio waste, wrapping and rubber band into yellow.' },
+  },
+
+  // ⚫ Zmesový
+  {
+    id: 'diaper',
+    emoji: '🧷',
+    bin: 'mixed',
+    name: { sk: 'Použitá plienka', en: 'Used nappy' },
+    tip: { sk: 'Plienky a hygienické potreby patria do zmesového odpadu.', en: 'Nappies and hygiene products go into general waste.' },
+  },
+  {
+    id: 'cigarette',
+    emoji: '🚬',
+    bin: 'mixed',
+    name: { sk: 'Ohorok z cigarety', en: 'Cigarette butt' },
+    tip: { sk: 'Ohorky patria do zmesového – nikdy nie na zem.', en: 'Cigarette butts go into general waste – never on the ground.' },
+  },
+  {
+    id: 'chewing-gum',
+    emoji: '🍬',
+    bin: 'mixed',
+    name: { sk: 'Žuvačka', en: 'Chewing gum' },
+    tip: { sk: 'Žuvačka sa nedá recyklovať ani kompostovať.', en: 'Chewing gum can’t be recycled or composted.' },
+  },
+  {
+    id: 'light-bulb',
+    emoji: '💡',
+    bin: 'mixed',
+    name: { sk: 'Klasická žiarovka (nie LED)', en: 'Old-style light bulb (not LED)' },
+    tip: {
+      sk: 'Klasická žiarovka nie je obalové sklo. LED a úsporné žiarovky patria do zberného boxu.',
+      en: 'An old bulb isn’t packaging glass. LED and energy-saving bulbs go to a collection box.',
+    },
+  },
+  {
+    id: 'baking-paper',
+    emoji: '🧁',
+    bin: 'mixed',
+    name: { sk: 'Použitý papier na pečenie', en: 'Used baking paper' },
+    tip: { sk: 'Papier na pečenie má silikónovú vrstvu – do papiera nepatrí.', en: 'Baking paper has a silicone coating – not for the paper bin.' },
+  },
+  {
+    id: 'broken-plate',
+    emoji: '🍽️',
+    bin: 'mixed',
+    name: { sk: 'Rozbitý keramický tanier', en: 'Broken ceramic plate' },
+    tip: { sk: 'Keramika nie je sklo – patrí do zmesového odpadu.', en: 'Ceramics aren’t glass – they go into general waste.' },
+  },
 ]

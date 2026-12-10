@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { sanitizePlayerName } from '../lib/nameFilter'
 import { fetchTopScores, isSharedLeaderboard, submitScore } from '../lib/scoresApi'
 
 // Rebríček: spoločný (Supabase), ak sú nastavené kľúče; inak lokálny v prehliadači.
@@ -69,7 +70,8 @@ export function useLeaderboard() {
   // Vráti id uloženého záznamu (na zvýraznenie v rebríčku)
   const addEntry = useCallback(
     async (rawName, score, accuracy) => {
-      const name = rawName.trim().slice(0, MAX_NAME_LENGTH) || 'Anonym'
+      // Filter nevhodných mien – na projektore uvidí meno celá trieda aj učiteľka
+      const name = sanitizePlayerName(rawName.trim().slice(0, MAX_NAME_LENGTH) || 'Anonym')
 
       if (isSharedLeaderboard) {
         try {

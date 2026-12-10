@@ -25,6 +25,7 @@
   --animate-fade-in: fade-in 0.3s ease-out;
   --animate-toast: toast 2.6s ease-out forwards;
   --animate-hint: hint 1.4s ease-in-out infinite;
+  --animate-leader: leader 3.2s ease-out forwards;
 
   @keyframes fall {
     from { top: 0%; translate: -50% 0; }
@@ -75,6 +76,12 @@
     0% { opacity: 0; transform: translateY(-6px); }
     8%, 80% { opacity: 1; transform: translateY(0); }
     100% { opacity: 0; transform: translateY(-6px); }
+  }
+  @keyframes leader {
+    0% { opacity: 0; scale: 0.6; }
+    12% { opacity: 1; scale: 1.08; }
+    20%, 82% { opacity: 1; scale: 1; }
+    100% { opacity: 0; scale: 0.95; }
   }
   @keyframes hint {
     0%, 100% { transform: translateY(0); opacity: 0.75; }

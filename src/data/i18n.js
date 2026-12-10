@@ -33,6 +33,10 @@ export const STRINGS = {
     liveWaiting: 'Čakáme na prvé skóre…',
     liveNotConfigured: 'Spoločný rebríček ešte nie je nastavený (chýbajú kľúče Supabase).',
     liveBack: 'Späť do hry',
+    liveHide: 'Skryť',
+    liveNewLeader: 'Nový líder!',
+    liveHidden: 'Skryté',
+    liveShowHidden: 'Zobraziť skryté',
 
     // Návod
     skip: 'Preskočiť',
@@ -155,6 +159,10 @@ export const STRINGS = {
     liveWaiting: 'Waiting for the first score…',
     liveNotConfigured: 'The shared leaderboard is not set up yet (Supabase keys missing).',
     liveBack: 'Back to the game',
+    liveHide: 'Hide',
+    liveNewLeader: 'New leader!',
+    liveHidden: 'Hidden',
+    liveShowHidden: 'Show hidden',
 
     skip: 'Skip',
     back: 'Back',
