@@ -28,4 +28,10 @@ create policy "Anyone can add a score"
   to anon, authenticated
   with check (true);
 
+-- v2: štatistiky triedy (správne/spolu, ktoré predmety boli chybné, poradie pokusu)
+alter table public.scores add column if not exists correct integer check (correct between 0 and 200);
+alter table public.scores add column if not exists total integer check (total between 0 and 200);
+alter table public.scores add column if not exists mistakes text[] check (cardinality(mistakes) <= 100);
+alter table public.scores add column if not exists attempt integer check (attempt between 1 and 1000);
+
 -- Nevhodné meno zmažeš ručne: Table Editor → scores → označ riadok → Delete

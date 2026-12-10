@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
+import { ClassStats } from '../components/ClassStats'
 import { Emoji, Logo } from '../components/ui'
-import { fetchTopScores, isSharedLeaderboard } from '../lib/scoresApi'
+import { computeClassStats } from '../lib/classStats'
+import { fetchRoundStats, fetchTopScores, isSharedLeaderboard } from '../lib/scoresApi'
 
 const POLL_MS = 3000 // projektor sa pýta na nové skóre každé 3 sekundy
 const PUBLIC_URL = 'sortit-mu.vercel.app'
@@ -13,11 +15,12 @@ export function LiveBoardScreen({ t, lang, onToggleLang }) {
   const since = showAllTime ? null : roundStart
   const [entries, setEntries] = useState([])
   const [hasError, setHasError] = useState(false)
+  const [stats, setStats] = useState(null)
   const [hiddenIds, setHiddenIds] = useState(() => new Set()) // skryté len na tomto projektore
   const [leaderBanner, setLeaderBanner] = useState(null)
   const leaderIdRef = useRef(null)
 
-  const visibleEntries = entries.filter((entry) => !hiddenIds.has(entry.id)).slice(0, 10)
+  const visibleEntries = entries.filter((entry) => !hiddenIds.has(entry.id)).slice(0, 8)
   const leader = visibleEntries[0]
 
   // „Nový líder!“ – len keď sa prvé miesto zmení počas kola (nie pri prvom načítaní)
@@ -39,9 +42,10 @@ export function LiveBoardScreen({ t, lang, onToggleLang }) {
 
     async function load() {
       try {
-        const rows = await fetchTopScores({ limit: 30, since })
+        const [rows, statRows] = await Promise.all([fetchTopScores({ limit: 30, since }), fetchRoundStats({ since })])
         if (!cancelled) {
           setEntries(rows)
+          setStats(computeClassStats(statRows))
           setHasError(false)
         }
       } catch (error) {
@@ -144,6 +148,12 @@ export function LiveBoardScreen({ t, lang, onToggleLang }) {
               </li>
             ))}
           </ol>
+
+          {isSharedLeaderboard && (
+            <div className="mt-6 border-t border-white/10 pt-5">
+              <ClassStats stats={stats} t={t} lang={lang} />
+            </div>
+          )}
 
           <div className="mt-6 flex flex-wrap justify-between gap-2">
             <LiveAction

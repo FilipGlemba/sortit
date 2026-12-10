@@ -69,13 +69,13 @@ export function useLeaderboard() {
 
   // Vráti id uloženého záznamu (na zvýraznenie v rebríčku)
   const addEntry = useCallback(
-    async (rawName, score, accuracy) => {
+    async (rawName, score, accuracy, details = {}) => {
       // Filter nevhodných mien – na projektore uvidí meno celá trieda aj učiteľka
       const name = sanitizePlayerName(rawName.trim().slice(0, MAX_NAME_LENGTH) || 'Anonym')
 
       if (isSharedLeaderboard) {
         try {
-          const row = await submitScore({ name, score, accuracy })
+          const row = await submitScore({ name, score, accuracy, ...details })
           await refresh()
           return row.id
         } catch (error) {

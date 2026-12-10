@@ -37,6 +37,12 @@ export const STRINGS = {
     liveNewLeader: 'Nový líder!',
     liveHidden: 'Skryté',
     liveShowHidden: 'Zobraziť skryté',
+    statsTitle: 'Naša trieda',
+    statsSorted: 'roztriedených predmetov',
+    statsAccuracy: 'priemerná presnosť',
+    statsImprovement: '1. pokus → ďalšie pokusy',
+    statsMistakes: 'Najčastejšie chyby',
+    statsNoData: 'Štatistiky sa objavia po prvých hrách.',
 
     // Návod
     skip: 'Preskočiť',
@@ -163,6 +169,12 @@ export const STRINGS = {
     liveNewLeader: 'New leader!',
     liveHidden: 'Hidden',
     liveShowHidden: 'Show hidden',
+    statsTitle: 'Our class',
+    statsSorted: 'items sorted',
+    statsAccuracy: 'average accuracy',
+    statsImprovement: '1st try → later tries',
+    statsMistakes: 'Most common mistakes',
+    statsNoData: 'Stats will appear after the first games.',
 
     skip: 'Skip',
     back: 'Back',

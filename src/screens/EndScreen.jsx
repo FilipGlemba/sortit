@@ -25,7 +25,14 @@ export function EndScreen({ game, t, lang, onToggleLang, leaderboard, onPlay, on
     event.preventDefault()
     if (isSaving) return // ochrana proti dvojkliku = dvojitému záznamu
     setIsSaving(true)
-    setSavedId(await leaderboard.addEntry(name, game.score, accuracy))
+    setSavedId(
+      await leaderboard.addEntry(name, game.score, accuracy, {
+        correct: game.correctCount,
+        total,
+        mistakes: mistakes.map((item) => item.id),
+        attempt: nextAttemptNumber(),
+      }),
+    )
     setIsSaving(false)
   }
 
@@ -137,4 +144,16 @@ export function EndScreen({ game, t, lang, onToggleLang, leaderboard, onPlay, on
       </div>
     </div>
   )
+}
+
+// Koľkú uloženú hru hrá tento prehliadač – pre štatistiku „zlepšenie pri ďalšom pokuse“
+const ATTEMPT_KEY = 'sortit:attempts:v1'
+function nextAttemptNumber() {
+  try {
+    const next = Number(localStorage.getItem(ATTEMPT_KEY) ?? 0) + 1
+    localStorage.setItem(ATTEMPT_KEY, String(next))
+    return next
+  } catch {
+    return 1
+  }
 }

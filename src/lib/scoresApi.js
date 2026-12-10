@@ -32,11 +32,18 @@ export function fetchTopScores({ limit = 10, since } = {}) {
   return request(`scores?${params}`, { headers: headers() })
 }
 
-export async function submitScore({ name, score, accuracy }) {
+export async function submitScore({ name, score, accuracy, correct, total, mistakes, attempt }) {
   const [row] = await request('scores', {
     method: 'POST',
     headers: headers({ Prefer: 'return=representation' }),
-    body: JSON.stringify({ name, score, accuracy }),
+    body: JSON.stringify({ name, score, accuracy, correct, total, mistakes, attempt }),
   })
   return row
+}
+
+// Podklady pre štatistiky triedy (všetky hry od začiatku kola)
+export function fetchRoundStats({ since, limit = 500 } = {}) {
+  const params = new URLSearchParams({ select: 'correct,total,mistakes,attempt,accuracy', limit: String(limit) })
+  if (since) params.append('created_at', `gte.${since.toISOString()}`)
+  return request(`scores?${params}`, { headers: headers() })
 }
