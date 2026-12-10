@@ -2,6 +2,7 @@ import { DropDemo } from '../components/DropDemo'
 import { BookIcon, HelpIcon, SproutIcon, TimerIcon } from '../components/icons'
 import { Leaderboard } from '../components/Leaderboard'
 import { Button, LanguageToggle, Logo } from '../components/ui'
+import { isSharedLeaderboard } from '../lib/scoresApi'
 
 export function HomeScreen({ t, lang, onToggleLang, onPlay, onTutorial, onGuide, leaderboard }) {
   return (
@@ -54,7 +55,15 @@ export function HomeScreen({ t, lang, onToggleLang, onPlay, onTutorial, onGuide,
         </Button>
       </div>
 
-      <Leaderboard entries={leaderboard.entries} t={t} limit={5} />
+      <Leaderboard leaderboard={leaderboard} t={t} limit={5} />
+
+      {isSharedLeaderboard && (
+        <p className="text-center">
+          <a href="#live" className="text-sm font-semibold text-emerald-700 underline-offset-4 hover:underline">
+            📺 {t.liveLink}
+          </a>
+        </p>
+      )}
     </div>
   )
 }

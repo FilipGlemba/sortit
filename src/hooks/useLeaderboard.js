@@ -1,45 +1,96 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
+import { fetchTopScores, isSharedLeaderboard, submitScore } from '../lib/scoresApi'
 
-// Lokálny rebríček (len v tomto prehliadači). Pre rebríček celej triedy
-// naprieč mobilmi treba neskôr backend, napr. Supabase.
+// Rebríček: spoločný (Supabase), ak sú nastavené kľúče; inak lokálny v prehliadači.
 const STORAGE_KEY = 'sortit:leaderboard:v1'
 const MAX_ENTRIES = 10
 const MAX_NAME_LENGTH = 16
 
-function isValidEntry(entry) {
-  return entry && typeof entry.name === 'string' && Number.isFinite(entry.score)
-}
-
-function readEntries() {
+function readLocal() {
   try {
     const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
-    return Array.isArray(parsed) ? parsed.filter(isValidEntry) : []
+    return Array.isArray(parsed)
+      ? parsed
+          .filter((entry) => entry && typeof entry.name === 'string' && Number.isFinite(entry.score))
+          .map((entry) => ({ ...entry, id: entry.id ?? `local-${entry.date}` }))
+      : []
   } catch {
-    return [] // localStorage môže byť vypnutý alebo poškodený
+    return []
   }
 }
 
+function writeLocal(entries) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries))
+  } catch {
+    // bez localStorage ostane rebríček len do zatvorenia stránky
+  }
+}
+
+function addLocal(entries, entry) {
+  return [...entries, entry].sort((a, b) => b.score - a.score).slice(0, MAX_ENTRIES)
+}
+
 export function useLeaderboard() {
-  const [entries, setEntries] = useState(readEntries)
+  const [entries, setEntries] = useState(() => (isSharedLeaderboard ? [] : readLocal()))
+  // 'local' | 'loading' | 'online' | 'error'
+  const [status, setStatus] = useState(isSharedLeaderboard ? 'loading' : 'local')
 
+  const refresh = useCallback(async () => {
+    if (!isSharedLeaderboard) return
+    try {
+      setEntries(await fetchTopScores({ limit: MAX_ENTRIES }))
+      setStatus('online')
+    } catch (error) {
+      console.error(error)
+      setStatus('error')
+    }
+  }, [])
+
+  // Prvé načítanie zo servera (cancelled = ak sa komponent medzitým zruší, výsledok zahodíme)
+  useEffect(() => {
+    if (!isSharedLeaderboard) return undefined
+    let cancelled = false
+    fetchTopScores({ limit: MAX_ENTRIES })
+      .then((rows) => {
+        if (cancelled) return
+        setEntries(rows)
+        setStatus('online')
+      })
+      .catch((error) => {
+        console.error(error)
+        if (!cancelled) setStatus('error')
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  // Vráti id uloženého záznamu (na zvýraznenie v rebríčku)
   const addEntry = useCallback(
-    (rawName, score) => {
+    async (rawName, score, accuracy) => {
       const name = rawName.trim().slice(0, MAX_NAME_LENGTH) || 'Anonym'
-      const entry = { name, score, date: Date.now() }
-      const next = [...entries, entry]
-        .sort((a, b) => b.score - a.score)
-        .slice(0, MAX_ENTRIES)
 
-      setEntries(next)
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
-      } catch {
-        // Uloženie zlyhalo – rebríček ostane aspoň do zatvorenia stránky
+      if (isSharedLeaderboard) {
+        try {
+          const row = await submitScore({ name, score, accuracy })
+          await refresh()
+          return row.id
+        } catch (error) {
+          console.error(error)
+          setStatus('error')
+          // Záloha: keď nejde internet, uložíme aspoň lokálne
+        }
       }
-      return entry.date // podľa dátumu vieme zvýrazniť práve uložený záznam
+
+      const entry = { id: `local-${Date.now()}`, name, score, accuracy, date: Date.now() }
+      const next = addLocal(readLocal(), entry)
+      writeLocal(next)
+      if (!isSharedLeaderboard) setEntries(next)
+      return entry.id
     },
-    [entries],
+    [refresh],
   )
 
-  return { entries, addEntry, maxNameLength: MAX_NAME_LENGTH }
+  return { entries, addEntry, status, refresh, maxNameLength: MAX_NAME_LENGTH }
 }

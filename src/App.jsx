@@ -8,6 +8,7 @@ import { EndScreen } from './screens/EndScreen'
 import { GameScreen } from './screens/GameScreen'
 import { GuideScreen } from './screens/GuideScreen'
 import { HomeScreen } from './screens/HomeScreen'
+import { LiveBoardScreen } from './screens/LiveBoardScreen'
 import { TutorialScreen } from './screens/TutorialScreen'
 
 // Obrazovky mimo hry: 'home' | 'tutorial' | 'guide' | 'countdown'
@@ -22,6 +23,7 @@ export default function App() {
   const leaderboard = useLeaderboard()
   const { start, reset } = game
   const t = STRINGS[lang]
+  const isLiveBoard = useHashRoute() === '#live'
 
   // Správny jazyk stránky = čítačka obrazovky číta so správnou výslovnosťou
   useEffect(() => {
@@ -71,6 +73,9 @@ export default function App() {
     setScreen('guide')
   }, [reset])
 
+  // Obrazovka na projektor má vlastné rozloženie na celú plochu
+  if (isLiveBoard) return <LiveBoardScreen t={t} lang={lang} onToggleLang={toggleLang} />
+
   let content
   if (game.status === 'playing' || game.status === 'paused') {
     content = <GameScreen game={game} t={t} lang={lang} onQuit={goHome} />
@@ -108,4 +113,15 @@ export default function App() {
   }
 
   return <main className="mx-auto flex min-h-full w-full max-w-3xl flex-col px-4 py-4 sm:py-8">{content}</main>
+}
+
+// Jednoduché „smerovanie“ cez #hash – funguje aj na statickom hostingu bez nastavení
+function useHashRoute() {
+  const [hash, setHash] = useState(() => window.location.hash)
+  useEffect(() => {
+    const handleChange = () => setHash(window.location.hash)
+    window.addEventListener('hashchange', handleChange)
+    return () => window.removeEventListener('hashchange', handleChange)
+  }, [])
+  return hash
 }

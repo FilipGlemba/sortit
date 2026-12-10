@@ -6,7 +6,8 @@ import { Button, Card, Emoji, LanguageToggle, Stat } from '../components/ui'
 
 export function EndScreen({ game, t, lang, onToggleLang, leaderboard, onPlay, onHome, onGuide }) {
   const [name, setName] = useState('')
-  const [savedDate, setSavedDate] = useState(null)
+  const [savedId, setSavedId] = useState(null)
+  const [isSaving, setIsSaving] = useState(false)
 
   const isRanked = game.mode.ranked
   const total = game.results.length
@@ -20,10 +21,15 @@ export function EndScreen({ game, t, lang, onToggleLang, leaderboard, onPlay, on
     return [...unique.values()]
   }, [game.results])
 
-  function handleSave(event) {
+  async function handleSave(event) {
     event.preventDefault()
-    setSavedDate(leaderboard.addEntry(name, game.score))
+    if (isSaving) return // ochrana proti dvojkliku = dvojitému záznamu
+    setIsSaving(true)
+    setSavedId(await leaderboard.addEntry(name, game.score, accuracy))
+    setIsSaving(false)
   }
+
+  const savedOnlyLocally = savedId !== null && String(savedId).startsWith('local-') && leaderboard.status !== 'local'
 
   return (
     <div className="flex flex-1 animate-fade-in flex-col gap-5">
@@ -55,9 +61,9 @@ export function EndScreen({ game, t, lang, onToggleLang, leaderboard, onPlay, on
         </div>
 
         {isRanked &&
-          (savedDate ? (
-            <p className="mt-5 font-semibold text-emerald-700" role="status">
-              ✓ {t.saved}
+          (savedId !== null ? (
+            <p className={`mt-5 font-semibold ${savedOnlyLocally ? 'text-amber-700' : 'text-emerald-700'}`} role="status">
+              {savedOnlyLocally ? t.saveErrorLocal : `✓ ${t.saved}`}
             </p>
           ) : (
             <form onSubmit={handleSave} className="mt-5 flex gap-2">
@@ -73,8 +79,8 @@ export function EndScreen({ game, t, lang, onToggleLang, leaderboard, onPlay, on
                 autoComplete="nickname"
                 className="min-w-0 flex-1 rounded-2xl bg-white px-4 py-3 text-base ring-1 ring-slate-300 transition outline-none focus:ring-2 focus:ring-emerald-500"
               />
-              <Button type="submit" variant="secondary">
-                {t.save}
+              <Button type="submit" variant="secondary" disabled={isSaving}>
+                {isSaving ? t.saving : t.save}
               </Button>
             </form>
           ))}
@@ -127,7 +133,7 @@ export function EndScreen({ game, t, lang, onToggleLang, leaderboard, onPlay, on
           )}
         </Card>
 
-        {isRanked && <Leaderboard entries={leaderboard.entries} t={t} highlightDate={savedDate} />}
+        {isRanked && <Leaderboard leaderboard={leaderboard} t={t} highlightId={savedId} />}
       </div>
     </div>
   )

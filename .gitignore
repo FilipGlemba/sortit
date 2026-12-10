@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Tajné kľúče nikdy do gitu (.env.example je vzor bez hodnôt)
+.env
+.env.*
+!.env.example
