@@ -21,7 +21,7 @@ export function ClassStats({ stats, t, lang }) {
             highlight={stats.improvement.later > stats.improvement.first}
           />
         ) : (
-          <StatTile value={stats.games} label={t.livePlayers} />
+          <StatTile value={stats.games} label={t.livePlayers(stats.games)} />
         )}
       </div>
 

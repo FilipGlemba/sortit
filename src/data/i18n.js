@@ -29,7 +29,8 @@ export const STRINGS = {
     liveRound: 'Toto kolo',
     liveAllTime: 'Všetky časy',
     liveNewRound: 'Nové kolo',
-    livePlayers: 'hráčov',
+    // 1 hráč, 2–4 hráči, 0 a 5+ hráčov
+    livePlayers: (n) => (n === 1 ? 'hráč' : n >= 2 && n <= 4 ? 'hráči' : 'hráčov'),
     liveWaiting: 'Čakáme na prvé skóre…',
     liveNotConfigured: 'Spoločný rebríček ešte nie je nastavený (chýbajú kľúče Supabase).',
     liveBack: 'Späť do hry',
@@ -161,7 +162,7 @@ export const STRINGS = {
     liveRound: 'This round',
     liveAllTime: 'All time',
     liveNewRound: 'New round',
-    livePlayers: 'players',
+    livePlayers: (n) => (n === 1 ? 'player' : 'players'),
     liveWaiting: 'Waiting for the first score…',
     liveNotConfigured: 'The shared leaderboard is not set up yet (Supabase keys missing).',
     liveBack: 'Back to the game',

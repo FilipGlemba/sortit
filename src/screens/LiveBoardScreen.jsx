@@ -103,7 +103,7 @@ export function LiveBoardScreen({ t, lang, onToggleLang }) {
               </TabButton>
             </div>
             <p className="text-sm text-emerald-100 tabular-nums">
-              {visibleEntries.length} {t.livePlayers}
+              {visibleEntries.length} {t.livePlayers(visibleEntries.length)}
               {hiddenIds.size > 0 && (
                 <button type="button" className="ml-3 underline underline-offset-2 hover:text-white" onClick={() => setHiddenIds(new Set())}>
                   {t.liveShowHidden} ({hiddenIds.size})
