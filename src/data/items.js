@@ -364,14 +364,11 @@ export const ITEMS = [
     tip: { sk: 'Žuvačka sa nedá recyklovať ani kompostovať.', en: 'Chewing gum can’t be recycled or composted.' },
   },
   {
-    id: 'light-bulb',
-    emoji: '💡',
+    id: 'plaster',
+    emoji: '🩹',
     bin: 'mixed',
-    name: { sk: 'Klasická žiarovka (nie LED)', en: 'Old-style light bulb (not LED)' },
-    tip: {
-      sk: 'Klasická žiarovka nie je obalové sklo. LED a úsporné žiarovky patria do zberného boxu.',
-      en: 'An old bulb isn’t packaging glass. LED and energy-saving bulbs go to a collection box.',
-    },
+    name: { sk: 'Použitá náplasť', en: 'Used plaster' },
+    tip: { sk: 'Hygienický odpad patrí do zmesového odpadu.', en: 'Hygiene waste goes into general waste.' },
   },
   {
     id: 'baking-paper',
