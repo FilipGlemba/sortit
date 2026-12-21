@@ -23,7 +23,7 @@ src/
 │  └─ i18n.js        # texty rozhrania SK/EN
 ├─ hooks/
 │  ├─ useGame.js     # celá herná logika (reducer, časovač, body, séria)
-│  └─ useLeaderboard.js  # lokálny rebríček (localStorage)
+│  └─ useLeaderboard.js  # spoločný rebríček (Supabase), záloha v localStorage
 ├─ components/
 │  ├─ StartScreen.jsx
 │  ├─ GameScreen.jsx     # HUD, padajúci predmet, spätná väzba, koše
@@ -37,12 +37,18 @@ src/
 
 Konštanty na začiatku `src/hooks/useGame.js`: dĺžka hry, body, rýchlosť padania, násobič série.
 
+## Rebríček a mená
+
+Hráč ukladá skóre pod prezývkou. Rebríček sa číta cez pohľad `leaderboard`, ktorý prezývku vráti len 3 hodiny po hre, potom „Hráč <id>“. Verejný kľúč stĺpec `name` priamo čítať nesmie. V databáze prezývky ostávajú, zmazať sa dajú ručne v Supabase.
+
+Nová databáza: v SQL Editore spusti postupne `supabase/schema.sql`, `skrytie-mien-1-pohlad.sql` a `skrytie-mien-2-prava.sql`. Pri existujúcej databáze spusti krok 1 pred nasadením hry a krok 2 až po ňom.
+
 ## TODO
 
 - [ ] **Overiť pravidlá triedenia podľa mesta Poprad** (items.js) – napr. kam patria tetrapaky a kovy
 - [ ] Nahradiť emoji vlastnými ikonami (staršie Windows 10 nezobrazia napr. 🫙 a 🪞)
 - [ ] Pridať 10+ zradných predmetov (tetrapak, obal od čipsov, batéria…)
-- [ ] Spoločný rebríček pre celú triedu (Supabase) – voliteľné
+- [x] Spoločný rebríček pre celú triedu (Supabase)
 - [ ] QR kód na hru (nasadiť na Netlify/Vercel/GitHub Pages)
 - [ ] Zvuky pri správnej/zlej odpovedi – voliteľné
 
