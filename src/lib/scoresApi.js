@@ -21,6 +21,7 @@ async function request(path, options = {}) {
   return response.json()
 }
 
+// Číta sa pohľad `leaderboard`: meno vráti len 3 hodiny po hre, potom „Hráč <id>“.
 // Najlepšie skóre; `since` = len výsledky od daného času (napr. od začiatku hodiny)
 export function fetchTopScores({ limit = 10, since } = {}) {
   const params = new URLSearchParams({
@@ -29,11 +30,12 @@ export function fetchTopScores({ limit = 10, since } = {}) {
     limit: String(limit),
   })
   if (since) params.append('created_at', `gte.${since.toISOString()}`)
-  return request(`scores?${params}`, { headers: headers() })
+  return request(`leaderboard?${params}`, { headers: headers() })
 }
 
+// Vráti len id – stĺpec name verejný kľúč čítať nesmie
 export async function submitScore({ name, score, accuracy, correct, total, mistakes, attempt }) {
-  const [row] = await request('scores', {
+  const [row] = await request('scores?select=id', {
     method: 'POST',
     headers: headers({ Prefer: 'return=representation' }),
     body: JSON.stringify({ name, score, accuracy, correct, total, mistakes, attempt }),

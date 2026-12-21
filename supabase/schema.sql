@@ -1,5 +1,6 @@
 -- SortIt! – spoločný rebríček
 -- Spusti celé v Supabase: SQL Editor → New query → vlož → Run
+-- Potom spusti skrytie-mien-1-pohlad.sql a skrytie-mien-2-prava.sql (bez nich rebríček nefunguje)
 
 create table if not exists public.scores (
   id bigint generated always as identity primary key,
